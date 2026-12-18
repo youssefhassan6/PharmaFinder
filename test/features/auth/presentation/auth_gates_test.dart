@@ -46,8 +46,11 @@ void main() {
     expect(find.byKey(const Key('auth-session-guest')), findsOneWidget);
     expect(find.text('Sign in required'), findsOneWidget);
 
-    await guestHarness.cubit.close();
-    await guestHarness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await guestHarness.cubit.close();
+      await guestHarness.session.dispose();
+    });
 
     final session = FakeUserSessionRepository(
       initialSession: authenticatedSession(),
@@ -68,8 +71,11 @@ void main() {
     expect(find.byKey(const Key('auth-session-authenticated')), findsOneWidget);
     expect(find.text('Hello user-1'), findsOneWidget);
 
-    await authenticatedHarness.cubit.close();
-    await session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await authenticatedHarness.cubit.close();
+      await session.dispose();
+    });
   });
 
   testWidgets('session gate shows loading then a retryable error', (
@@ -109,8 +115,11 @@ void main() {
 
     expect(find.byKey(const Key('auth-session-guest')), findsOneWidget);
 
-    await harness.cubit.close();
-    await session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await session.dispose();
+    });
   });
 
   testWidgets('protected action gate hides the action from guests', (
@@ -143,7 +152,10 @@ void main() {
     await tester.pump();
     expect(find.text('Protected action'), findsOneWidget);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 }
