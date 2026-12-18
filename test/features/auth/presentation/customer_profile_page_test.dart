@@ -45,8 +45,11 @@ void main() {
     await tester.tap(find.byKey(const Key('auth-profile-sign-in')));
     expect(signInTapped, isTrue);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('authenticated profile shows session details and signs out', (
@@ -79,8 +82,11 @@ void main() {
 
     expect(find.byKey(const Key('auth-profile-guest')), findsOneWidget);
 
-    await harness.cubit.close();
-    await session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await session.dispose();
+    });
   });
 
   testWidgets('sign-out failure is shown inline and session stays', (
@@ -111,8 +117,11 @@ void main() {
     expect(find.text('Blocked by policy.'), findsOneWidget);
     expect(find.byKey(const Key('auth-profile-authenticated')), findsOneWidget);
 
-    await harness.cubit.close();
-    await session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await session.dispose();
+    });
   });
 
   testWidgets('profile shows loading and retryable error', (tester) async {
@@ -140,7 +149,10 @@ void main() {
 
     expect(find.byKey(const Key('auth-profile-guest')), findsOneWidget);
 
-    await harness.cubit.close();
-    await session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await session.dispose();
+    });
   });
 }

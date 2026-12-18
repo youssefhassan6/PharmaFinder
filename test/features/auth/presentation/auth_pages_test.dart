@@ -86,8 +86,11 @@ void main() {
     expect(find.byKey(const Key('auth-sign-in-error')), findsOneWidget);
     expect(find.text('Wrong credentials.'), findsOneWidget);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('sign-up trims optional display name and reports success', (
@@ -127,8 +130,11 @@ void main() {
     expect(auth.lastSignUpRequest?.displayName, 'New Name');
     expect(signedUp, isNotNull);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('sign-up shows a failure banner', (tester) async {
@@ -157,8 +163,11 @@ void main() {
     expect(find.byKey(const Key('auth-sign-up-error')), findsOneWidget);
     expect(find.text('Account exists.'), findsOneWidget);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('password reset shows a non-enumerating success', (tester) async {
@@ -184,8 +193,11 @@ void main() {
       findsOneWidget,
     );
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('password reset shows a failure banner', (tester) async {
@@ -210,8 +222,11 @@ void main() {
     expect(find.byKey(const Key('auth-password-reset-error')), findsOneWidget);
     expect(find.text('Try later.'), findsOneWidget);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 
   testWidgets('auth forms render at compact and wide sizes', (tester) async {
@@ -232,7 +247,10 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('auth-sign-in-submit')), findsOneWidget);
 
-    await harness.cubit.close();
-    await harness.session.dispose();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await harness.cubit.close();
+      await harness.session.dispose();
+    });
   });
 }
